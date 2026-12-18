@@ -44,8 +44,7 @@ setuptools.setup(
     # >=3.5 pathlib.Path.read_text()
     # >=3.6 f-strings
     # >=3.8 walrus operator
-    # >=3.11 datetime.UTC
-    python_requires=">=3.11",
+    python_requires=">=3.11",  # python<3.11 untested
     install_requires=[],
     tests_require=["pytest"],
 )
