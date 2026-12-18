@@ -96,5 +96,7 @@ def _main() -> None:
         logging.info(
             "Removed %d file(s) with modification date <= %s",
             removed_files_counter,
-            datetime.datetime.fromtimestamp(last_mtime, datetime.UTC).isoformat("T"),
+            datetime.datetime.fromtimestamp(
+                last_mtime, datetime.timezone.utc
+            ).isoformat("T"),
         )
