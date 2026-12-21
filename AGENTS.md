@@ -8,13 +8,15 @@
   concrete (e.g. a mandatory check before acting) instead of just restating it.
 - When writing or updating `AGENTS.md`, only add information that isn't already obvious from the
   repository itself (e.g. Git LFS tracking is visible in `.gitattributes` and marked on GitHub).
+  In particular, do not duplicate values defined in configuration files (e.g. the supported Python
+  versions in the CI matrix), as copies become outdated; reference the file instead.
 
 ## Chat replies
 
 - **Every** reference to a commit, branch or pull request in chat **must** be a hyperlink, e.g.
-  `[fphammerle/free-disk#287](https://github.com/fphammerle/free-disk/pull/287)`,
-  `[1b604d1](https://github.com/<owner>/<repo>/commit/<full sha>)` or
-  `[master](https://github.com/<owner>/<repo>/tree/master)` — never a bare `#123`,
+  `[fphammerle/free-disk#<pull request number>](https://github.com/fphammerle/free-disk/pull/<pull request number>)`,
+  `[<short sha>](https://github.com/fphammerle/free-disk/commit/<commit full sha>)` or
+  `[<branch name>](https://github.com/fphammerle/free-disk/tree/<branch name>)` — never a bare `#123`,
   `owner/repo#123`, commit hash or branch name. This includes lists, status reports and
   "what's left" summaries.
 
@@ -92,10 +94,10 @@
 
 ## CI failures
 
-- Fix CI failures automatically, iterating until all checks are green — no need to ask first.
+- Fix CI failures automatically, without asking first, and iterate until all checks pass.
 - After a fix for a failing build is merged into the default branch, **automatically** comment the
   Dependabot rebase command on each of Dependabot's open pull requests (without being asked), so
-  their checks re-run on top of the fix instead of staying red. Follow the mandatory steps in
+  their checks run again on top of the fix instead of continuing to fail. Follow the mandatory steps in
   "GitHub comments that @-mention a bot" below.
 
 ## Supported Python versions
@@ -103,6 +105,10 @@
 - Keep the `tests` matrix in `.github/workflows/python.yml`, the `Programming Language :: Python :: 3.X`
   classifiers and `python_requires` in `setup.py` consistent when adding or dropping a Python version.
 - The lowest supported Python version is the lowest one in that matrix.
+- The `tests` matrix in `.github/workflows/python.yml` is the single source of truth for the
+  supported Python versions; refer to it instead of listing versions in `AGENTS.md`.
+- `python_requires` has no upper bound. Declare compatibility with a new Python version only after
+  adding it to the `tests` matrix and confirming that all checks pass.
 
 ## Files synced with other repositories
 
